@@ -7,76 +7,96 @@
   <link rel="icon" type="image/png" href="kole_logo.png" />
   <style>
     :root {
-      --bg-dark: #0b0f17;
-      --bg-card: #111827;
-      --border: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #06b6d4;
-      --blue: #3b82f6;
-      --purple: #8b5cf6;
-      --green: #10b981;
+      --bg-dark: #0e0e10;
+      --bg-ambient: #1a1816;
+      --bg-card: #16161a;
+      --bg-elevated: #1f1f25;
+      --border: #282830;
+      --border-strong: #353540;
+      --text: #f3f2ee;
+      --muted: #9a9996;
+      --copper: #d98a54;
+      --copper-soft: rgba(217, 138, 84, 0.14);
+      --ivory: #f3f2ee;
+      --ivory-hover: #e3e1db;
+      --ink: #0e0e10;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 55%);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(ellipse 75% 40% at 50% -4%, var(--bg-ambient) 0%, var(--bg-dark) 62%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 48px 20px;
+      padding: 56px 20px 64px;
+      -webkit-font-smoothing: antialiased;
     }
     .container {
       max-width: 880px;
       width: 100%;
     }
     .hero {
-      background: rgba(17, 24, 39, 0.88);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 40px 32px;
+      border-radius: 18px;
+      padding: 46px 36px 40px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     .logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
     .badge {
-      display: inline-block;
-      background: rgba(6, 182, 212, 0.15);
-      color: var(--cyan);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1b1b20;
+      color: #d4d3ce;
+      border: 1px solid #2e2e36;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      letter-spacing: 0.45px;
+    }
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--copper);
+      flex-shrink: 0;
     }
     h1 {
       font-size: 32px;
-      font-weight: 800;
-      margin-bottom: 12px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      color: var(--text);
     }
     .subtitle {
       color: var(--muted);
-      font-size: 16px;
+      font-size: 15.5px;
       max-width: 640px;
-      margin: 0 auto 30px;
-      line-height: 1.6;
+      margin: 0 auto 32px;
+      line-height: 1.65;
     }
     .download-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
     }
     .btn {
       display: inline-flex;
@@ -84,35 +104,42 @@
       gap: 10px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
-      padding: 15px 28px;
-      border-radius: 12px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      font-size: 14.5px;
+      padding: 14px 26px;
+      border-radius: 11px;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--green), #059669);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1px solid transparent;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--ivory-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
     .btn-secondary {
-      background: #1e293b;
+      background: var(--bg-elevated);
       color: var(--text);
-      border: 1px solid #334155;
+      border: 1px solid var(--border-strong);
     }
     .btn-secondary:hover {
-      border-color: var(--cyan);
+      background: #25252d;
+      border-color: var(--copper);
     }
     .meta {
       font-size: 12.5px;
       color: var(--muted);
-      line-height: 1.7;
+      line-height: 1.75;
     }
     .meta a {
-      color: var(--cyan);
+      color: var(--copper);
       text-decoration: none;
+      font-weight: 600;
     }
     .meta a:hover {
       text-decoration: underline;
@@ -120,49 +147,66 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
+      gap: 16px;
       margin-top: 28px;
     }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      padding: 24px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .card:hover {
+      border-color: #3a3430;
+      background: #19191e;
     }
     .card h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-      color: var(--cyan);
+      font-size: 15.5px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      color: var(--copper);
     }
     .card p {
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.62;
     }
     .steps {
       margin-top: 24px;
-      background: rgba(17, 24, 39, 0.72);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px 26px;
+      padding: 26px 30px;
     }
     .steps h2 {
-      font-size: 17px;
-      margin-bottom: 12px;
-      color: var(--text);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      color: var(--copper);
     }
     .steps ol {
       padding-left: 20px;
       color: var(--muted);
       font-size: 13.5px;
-      line-height: 1.75;
+      line-height: 1.82;
+    }
+    .steps ol li::marker {
+      color: var(--copper);
+      font-weight: 700;
+    }
+    .steps strong {
+      color: var(--text);
     }
     code {
-      background: #1e293b;
-      color: #e2e8f0;
+      background: #202027;
+      color: #e8e6e1;
+      border: 1px solid #2e2e36;
       padding: 2px 6px;
       border-radius: 5px;
-      font-size: 12.5px;
+      font-size: 12px;
     }
   </style>
 </head>
@@ -187,7 +231,7 @@
       </div>
 
       <p class="meta">
-        Platform: Windows 10 / 11 (x64) &amp; Android 8.0+ (APK) &nbsp;•&nbsp; Sürüm: <code>PC v1.0 / Android v2.6.8</code><br />
+        Platform: Windows 10 / 11 (x64) &amp; Android 8.0+ (APK) &nbsp;•&nbsp; Sürüm: <code>PC v1.0 / Android v2.6.9</code><br />
         Sürüm notları ve kaynak depo: <a href="https://github.com/uygar0134/kole-ai/releases/tag/v1.0" target="_blank" rel="noopener">GitHub Releases (v1.0)</a>
       </p>
     </div>
